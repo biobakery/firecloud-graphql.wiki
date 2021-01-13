@@ -2,7 +2,7 @@
 
 Follow these steps to deposit a new study to the BIOM-Mass site.
 
-1. Create a new workspace in Terra (under the billing space `biom-mass-firecloud`).
+1. Create a new workspace in Terra (under the billing space `terra-biom-mass`).
   - Add as owner: `biom-mass-terra@biom-mass.iam.gserviceaccount.com` (service account for data uploads)
   - Add as user: `250496797473-compute@developer.gserviceaccount.com` (service account for Firecloud API queries)
 
