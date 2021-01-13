@@ -3,8 +3,8 @@
 Follow these steps to deposit a new study to the BIOM-Mass site.
 
 1. Create a new workspace in Terra (under the billing space `terra-biom-mass`).
-  - Add as owner: `biom-mass-terra@biom-mass.iam.gserviceaccount.com` (service account for data uploads)
-  - Add as user: `250496797473-compute@developer.gserviceaccount.com` (service account for Firecloud API queries)
+  - Add as reader: `terra-query@biom-mass-293819.iam.gserviceaccount.com` (this is the service account for Firecloud API queries)
+  - If the workspace is to be made public, contact the Terra Helpdesk to change the permissions so it is publicly accessible.
 
 2. Upload the fastq files (qced), gene families, and pathway abundance files (and any other sequencing data and data products).
   - `$ gsutil cp -r . $BUCKET` (replacing $BUCKET with the workspace google cloud bucket)
