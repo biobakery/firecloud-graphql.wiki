@@ -2,13 +2,13 @@
 
 Follow these steps to deposit a new study to the BIOM-Mass site.
 
-1. Create a new workspace in Terra (under the billing space `terra-biom-mass`).
+1. Create a new workspace in Terra (under the billing space `terra-biom-mass`). The workspace name should be the project name.
 
     1. Add as reader: `terra-query@biom-mass-293819.iam.gserviceaccount.com` (this is the service account for Firecloud API queries)
     2. If the workspace is to be made public, contact the Terra Helpdesk to change the permissions so it is publicly accessible.
     3. Upload the data tables. First upload a table of all of the participant ids. Select the button to associate sample and participant ids. Next upload a table of raw files by sample id. Columns should be sample_id (sample id plus string to indicate file type if more then one raw file per sample is included in the project), file_id (full URL to file in cloud bucket), file size (KB), participant (participant id), sample (sample id). 
 
-2. Upload the fastq files (qced), gene families, and pathway abundance files (and any other sequencing data and data products).
+2. Upload the fastq files (qced), taxonomic profiles, gene families, and pathway abundance files (and any other sequencing data and data products). Include the individual abundance files and also a set of merged files for each project. Large files (like fastq files) should be placed in a bucket with `requester-pays` in the name as these require the user to pay for downloads. Files that are not for public access should be placed in a bucket with `restricted` in the name. The folder naming convention for the buckets are `gs:// `/sequencing_type` `/data type (eg MTX)` `/data format (eg Raw_reads)` `/project name (to match the Terra workspace name)`. 
   - `$ gsutil cp -r . $BUCKET` (replacing $BUCKET with the workspace google cloud bucket)
   - If downloading, converting to fastq, and renaming file from SRA the script `download_sra_rename_upload.py` can be used. This script was used for the HPFS workspace. 
 
