@@ -1,6 +1,10 @@
 # Data deposition
 
-Follow these steps to deposit a new study to the BIOM-Mass site.
+Data for each project is included in a Terra workspace, the BIOM-Mass google cloud buckets, and the local database.
+
+## Add a new project 
+
+Follow these steps to deposit a new project's data to the BIOM-Mass site.
 
 1. Create a new workspace in Terra (under the billing space `terra-biom-mass`). The workspace name should be the project name.
 
@@ -20,3 +24,10 @@ Follow these steps to deposit a new study to the BIOM-Mass site.
 
 3. Load the two metadata files into the local database. One file is for the participant and the other is for the sample metadata. The file metadata will be queried from the Terra workspace using the Firecloud API.
   - The script `load_local_database.py` will add the new data into the databases from the local files by including the options `--file-participant <participant_file.tsv> --file-sample <sample_file.tsv>`. 
+
+## Change the access permissions for a project
+
+If the project has already been deposited to the BIOM-Mass site, follow these steps to change the access permissions to the data.
+
+### Migrate from restricted to open access
+
