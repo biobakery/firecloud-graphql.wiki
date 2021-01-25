@@ -31,3 +31,16 @@ If the project has already been deposited to the BIOM-Mass site, follow these st
 
 ### Migrate from restricted to open access
 
+1. Make the Terra workspace associated with the project open access by contacting the Terra Helpdesk.
+
+2. Move the data files for the project in the BIOM-Mass google cloud buckets from `restricted` buckets to `open` buckets.
+
+3. Reload the local database, providing the metadata files for all projects, to update the links on the site to the new URLs for the project.
+
+### Migrate from open to restricted access
+
+1. Make the Terra workspace associated with the project closed access by contacting the Terra Helpdesk.
+
+2. Move the data files for the project in the BIOM-Mass google cloud buckets from `open` buckets to `restricted` buckets.
+
+3. Reload the local database, providing the metadata files for all projects, to update the links on the site to the new URLs for the project.
