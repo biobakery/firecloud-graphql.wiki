@@ -15,8 +15,8 @@ Follow these steps to deposit a new study to the BIOM-Mass site.
         - Include the individual abundance files and also a set of merged files for each project. 
         - Large files (like fastq files) should be placed in a bucket with `requester-pays` in the name as these require the user to pay for downloads.
         - Files that are not for public access should be placed in a bucket with `restricted` in the name.
-        - The folder naming convention for the buckets are `gs:// `/sequencing_type` `/data type (eg MTX)` `/data format (eg Raw_reads)` `/project name (to match the Terra workspace name)`. 
-        - If downloading, converting to fastq, and renaming file from SRA the script `download_sra_rename_upload.py` can be used. This script was used for the HPFS workspace. 
+        - The folder naming convention for the buckets are `gs:// sequencing type / data type (eg MTX) / data format (eg Raw_reads) / project name (to match the Terra workspace name) /`. 
+        - If downloading, converting to fastq, and renaming file from SRA, the script `download_sra_rename_upload.py` can be used. This script was used for the HPFS workspace. 
 
 3. Load the two metadata files into the local database. One file is for the participant and the other is for the sample metadata. The file metadata will be queried from the Terra workspace using the Firecloud API.
   - The script `load_local_database.py` will add the new data into the databases from the local files by including the options `--file-participant <participant_file.tsv> --file-sample <sample_file.tsv>`. 
