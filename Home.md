@@ -6,7 +6,7 @@ Data for each project is included in a [Terra workspace](https://terra.bio/), th
 
 Follow these steps to deposit a new project's data to the BIOM-Mass site.
 
-1. [Create a new workspace in Terra](https://support.terra.bio/hc/en-us/articles/360031366091-Create-edit-and-share-a-new-workflow#h_bc0175df-adb7-422f-b2fe-efab18fd598b) (under the billing space `terra-biom-mass`). The workspace name should be the project name.
+1. [Create a new workspace in Terra](https://terra.bio) (under the billing space `terra-biom-mass`). The workspace name should be the project name.
 
     1. Add as reader: `terra-query@biom-mass-293819.iam.gserviceaccount.com` (this is the service account for Firecloud API queries).
     
