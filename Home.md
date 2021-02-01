@@ -10,12 +10,12 @@ Follow these steps to deposit a new project's data to the BIOM-Mass site.
 
     1. Add as reader: `terra-query@biom-mass-293819.iam.gserviceaccount.com` (this is the service account for Firecloud API queries).
     
-        * This is a service account in the biom-mass project. It does not have any access permissions to the biom-mass project. It has been registered with Terra so we can use it to query the API for information about workspaces it has read access to.
+        * This is a [service account in the biom-mass project](https://console.cloud.google.com/iam-admin/serviceaccounts). It does not have any access permissions to the biom-mass project. It has been registered with Terra so we can use it to query the API for information about workspaces it has read access to.
 
     2. If the workspace is to be made public, contact the [Terra Helpdesk](https://support.terra.bio/hc/en-us) to change the permissions so it is publicly accessible.
     3. Upload the data tables. First upload a table of all of the participant ids. Select the button to associate sample and participant ids. Next upload a table of raw files by sample id. Columns should be sample_id (sample id plus string to indicate file type if more then one raw file per sample is included in the project), file_id (full URL to file in cloud bucket), file size (KB), participant (participant id), sample (sample id). 
 
-2. Upload the fastq files (qced), taxonomic profiles, gene families, and pathway abundance files (and any other sequencing data and data products). 
+2. Upload the fastq files (qced), taxonomic profiles, gene families, and pathway abundance files (and any other sequencing data and data products) to the [biom-mass buckets](https://console.cloud.google.com/storage/browser).
 
     - `$ gsutil cp -r . $BUCKET` (replacing $BUCKET with the workspace google cloud bucket)
 
