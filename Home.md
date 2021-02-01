@@ -1,15 +1,18 @@
 # Data deposition
 
-Data for each project is included in a Terra workspace, the BIOM-Mass google cloud buckets, and the local database.
+Data for each project is included in a [Terra workspace](https://terra.bio/), the BIOM-Mass google cloud buckets, and the local database.
 
 ## Add a new project 
 
 Follow these steps to deposit a new project's data to the BIOM-Mass site.
 
-1. Create a new workspace in Terra (under the billing space `terra-biom-mass`). The workspace name should be the project name.
+1. [Create a new workspace in Terra](https://support.terra.bio/hc/en-us/articles/360031366091-Create-edit-and-share-a-new-workflow#h_bc0175df-adb7-422f-b2fe-efab18fd598b) (under the billing space `terra-biom-mass`). The workspace name should be the project name.
 
-    1. Add as reader: `terra-query@biom-mass-293819.iam.gserviceaccount.com` (this is the service account for Firecloud API queries)
-    2. If the workspace is to be made public, contact the Terra Helpdesk to change the permissions so it is publicly accessible.
+    1. Add as reader: `terra-query@biom-mass-293819.iam.gserviceaccount.com` (this is the service account for Firecloud API queries).
+    
+        * This is a service account in the biom-mass project. It does not have any access permissions to the biom-mass project. It has been registered with Terra so we can use it to query the API for information about workspaces it has read access to.
+
+    2. If the workspace is to be made public, contact the [Terra Helpdesk](https://support.terra.bio/hc/en-us) to change the permissions so it is publicly accessible.
     3. Upload the data tables. First upload a table of all of the participant ids. Select the button to associate sample and participant ids. Next upload a table of raw files by sample id. Columns should be sample_id (sample id plus string to indicate file type if more then one raw file per sample is included in the project), file_id (full URL to file in cloud bucket), file size (KB), participant (participant id), sample (sample id). 
 
 2. Upload the fastq files (qced), taxonomic profiles, gene families, and pathway abundance files (and any other sequencing data and data products). 
@@ -22,7 +25,7 @@ Follow these steps to deposit a new project's data to the BIOM-Mass site.
         - The folder naming convention for the buckets are `gs:// sequencing type / data type (eg MTX) / data format (eg Raw_reads) / project name (to match the Terra workspace name) /`. 
         - If downloading, converting to fastq, and renaming file from SRA, the script `download_sra_rename_upload.py` can be used. This script was used for the HPFS workspace. 
 
-3. Load the two metadata files into the local database. One file is for the participant and the other is for the sample metadata. The file metadata will be queried from the Terra workspace using the Firecloud API.
+3. Load the two metadata files into the local database. One file is for the participant and the other is for the sample metadata. The file metadata will be queried from the Terra workspace using the Firecloud API. These files should be tab-delimited and include the sample and participant ids for each row of data. The sample and participant ids should match those found in the corresponding Terra workspace. 
   - The script `load_local_database.py` will add the new data into the databases from the local files by including the options `--file-participant <participant_file.tsv> --file-sample <sample_file.tsv>`. 
 
 ## Change the access permissions for a project
