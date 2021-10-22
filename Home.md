@@ -1,6 +1,6 @@
 # Data deposition
 
-Data for each project is included in a [Terra workspace](https://terra.bio/), the BIOM-Mass google cloud buckets, and the local database.
+Data for each project is included in a [Terra workspace](https://terra.bio/), the BIOM-Mass google cloud buckets, and the local database. A project can include metadata and data files, just metadata or just data files. For all cases there will be a Terra workspace.
 
 ## Add a new project 
 
